@@ -1,10 +1,7 @@
 //
 // draw a hollow optode body with up to 3 slots for flexis
 //
-
-e = 0.1;
-
-slot_hgt = 5;
+slot_hgt = 5;			/* slot height */
 
 cap_thk = 2;
 //cap_rim = 4.5;
@@ -14,7 +11,7 @@ body_dia = 10;
 body_hgt = optode_height-cap_thk;
 
 body_opening = 8;		/* cavity diameter for electronics */
-body_floor = 3;			/* body floor thickness*/
+body_floor = 2;			/* body floor thickness*/
 
 tail_hgt = 6;
 

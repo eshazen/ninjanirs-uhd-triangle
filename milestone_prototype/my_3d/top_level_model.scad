@@ -1,14 +1,27 @@
 // basic geometry
 include <geom.scad>
 
-// ---------- Settings for rendering ----------
-big = 1;			/* overall scale */
-plate = 1;			/* flag: individual parts for 3D print plate */
-mesh = 0;			/* generate a mesh */
-optode_assembly = 1;		/* generate the optodes */
+// Variables for customizer
+
+// Show multiple triads
+mesh = 0; // [0:No, 1:Yes]
+// Show source optodes
+sources = 0; // [0:No, 1:Yes]
+// Show flexible cap mesh
+show_hex = 0; // [0:No, 1:Yes]
+// Show spring top
+show_springtop = 1; // [0:No, 1:Yes]
+// Show flexi circuit
+show_flexi = 1; // [0:No, 1:Yes]
+// Optode display option
+optode_option = 3; // [0:None, 2:Body, 1:Cap, 3:Both]
+
+module __Customizer_Limit__ () {} /* hide variables below from customizer */
+
 spo = 0;			/* spread for optodes from nominal positions */
-sources = 0;			/* generate source optodes */
-show_hex = 0;			/* show hex mesh */
+plate = 0;			/* flag: individual parts for 3D print plate */
+big = 1;			/* overall scale */
+optode_assembly = 1;		/* generate the optodes */
 body_solid = 0;			/* solid optode for easier printing */
 
 // the order of these may be important
@@ -24,10 +37,10 @@ include <newhex.scad>
 module optodes( spread, cap) {
   optode_down = -body_hgt-0.5;
   // 3-way symmetry
-  color("gray")
   for( a=[0:120:240]) {
     rotate( [0, 0, a]) {
       translate( [spread*ring_offset, 0, optode_down]) {
+	color("gray")
 	if( cap == 2 || cap == 3) {
 	  if( a == 0) {
 	    optode( 0, 4, 150, 2, 210, 2);
@@ -37,6 +50,7 @@ module optodes( spread, cap) {
 	    optode( 150, 2, 0, 0, 0, 0);
 	  }
 	}
+	color("lightblue")
 	if( cap == 1 || cap == 3) {
 	  if( body_solid) {
 	    translate( [0, 0, -e])
@@ -63,14 +77,13 @@ module triplet() {
   if( optode_assembly) {
     color("#909050") translate( [0, 0, -11]) grommets();
 //    color("red") translate( [0, 0, groove_offset+groove_wid/2-gpeg_len-gtop_hgt+e-11]) clip();
-    color("white") springtop();
-    optodes( 1, 3);
+    if( show_springtop) color("white") springtop();
+    optodes( 1, optode_option);
     color("blue") rotate([ 0, 0, 90]) translate([0, 0, arm_raise-spring_len-2.2]) spring();
-    //   // flexi circuit
-     //       rotate( [0, 0, 90]) translate( [-146.5, 73.8, -7])   color("green") import("hpk_5mm.stl",10);
+    if( show_flexi)
+       // flexi circuit
+           rotate( [0, 0, 90]) translate( [-146.5, 73.8, -7])   color("green") import("hpk_5mm.stl",10);
   }
-  // cap
-  //  color("violet") cap_triad();
 }
 
 // coords for 7 patches

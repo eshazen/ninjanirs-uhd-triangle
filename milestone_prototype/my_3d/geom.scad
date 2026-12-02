@@ -1,5 +1,5 @@
 //
-// basic geometry and parameters
+// basic geometry and parameters which probably won't change
 //
 e = 0.1;
 mm = 25.4;

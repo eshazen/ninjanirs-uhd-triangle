@@ -37,7 +37,7 @@ module rings() {
       translate( [1, -arm_wid/2, 1.25+arm_raise]) {
 	rotate( [0, arm_angle, 0])
       	cube( [elen-ring_hole/4-ring_hole/2+1, arm_wid, thick]);
-	echo( elen-ring_hole/4-ring_hole/2+1, arm_wid, thick);
+	//	echo( elen-ring_hole/4-ring_hole/2+1, arm_wid, thick);
       }
     }
   }
