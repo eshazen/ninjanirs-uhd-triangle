@@ -9,7 +9,7 @@ optode_assembly = 1;		/* generate the optodes */
 spo = 0;			/* spread for optodes from nominal positions */
 sources = 0;			/* generate source optodes */
 show_hex = 0;			/* show hex mesh */
-body_solid = 1;			/* solid optode for easier printing */
+body_solid = 0;			/* solid optode for easier printing */
 
 // the order of these may be important
 include <spring.scad>
@@ -84,13 +84,13 @@ pat_coords = [ [center_dist*sqrt(3)+spo, center_dist+spo, 0],
 scale( [big, big, big]) {
      
   if( plate == 1) { // ---------- for printing individual parts ----------
-    // optode( 0, 4, 150, 2, 210, 2);  // two-opening
+    optode( 0, 4, 150, 2, 210, 2);  // two-opening
     // optode( 0, 0, 0, 0, 0, 0);       // no openings
     // optode( 210, 2, 0, 0, 0, 0);       // single opening
     // optodes( 2, 3);
     // springtop();
     // rotate( [0, 0, 90]) translate( [-146.5, 73.8, -8]) import("hpk_5mm.stl",10);
-    grommets();
+    // grommets();
 
     // caps for printing
     // optodes( 1.5, 1);
@@ -106,6 +106,3 @@ scale( [big, big, big]) {
 }
 
 if( show_hex) translate ([-hex_a, 0, -body_hgt-8.1]) hexl( 6, 4);
-
-
-
